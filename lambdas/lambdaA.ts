@@ -23,6 +23,11 @@ export const handler: SNSHandler = async (event) => {
       ticketsSold: 0,
     };
 
+
+        if (eventType !== "Concert" && eventType !== "Comedy" && eventType !== "Sport") {
+          throw new Error(`Unsupported event type: ${eventType}`);
+        }
+
     await ddbDocClient.send(
       new PutCommand({
         TableName: process.env.TABLE_NAME,
