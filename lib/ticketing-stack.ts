@@ -32,6 +32,17 @@ export class TicketingStack extends cdk.Stack {
       tableName: "Orders",
     });
 
+        const dlq = new sqs.Queue(this, "event-dlq", {
+      receiveMessageWaitTime: cdk.Duration.seconds(6),
+    });
+
+    const rejectedFileEventSource = new events.SqsEventSource(dlq, {
+      batchSize: 5,
+      maxBatchingWindow: cdk.Duration.seconds(10),
+    });
+    
+
+
     new custom.AwsCustomResource(this, "eventsddbInitData", {
       onCreate: {
         service: "DynamoDB",
@@ -102,6 +113,8 @@ export class TicketingStack extends cdk.Stack {
         REGION: "eu-west-1",
       },
     });
+
+    lambdaB.addEventSource(rejectedFileEventSource);
 
     // Subscriptions
 

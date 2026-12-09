@@ -1,10 +1,10 @@
 {
   "venue_type": {
     "DataType": "String",
-    "StringValue": "NotTheatre"
+    "StringValue": "Theatre"
   },
   "event_type": {
     "DataType": "String",
-    "StringValue": "NotConcert"
+    "StringValue": "Sport"
   }
 }
